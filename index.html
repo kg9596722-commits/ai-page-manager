@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AI Page Manager - your personal social media assistant">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>AI Page Manager</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--line:#263751;--text:#edf4ff;--muted:#9aabc2;--blue:#3987ff;--cyan:#55d6d0;--green:#2fc58d}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152a49 0,#0b1220 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:18px 14px 48px}.top{display:flex;align-items:center;gap:12px;padding:10px 2px 20px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#3987ff,#4ad7cb);display:grid;place-items:center;font-size:24px;color:#071321;font-weight:900}.brand{flex:1}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.status{font-size:11px;color:#9ce7c9;border:1px solid #24664f;padding:6px 9px;border-radius:30px}
+    .hero{padding:20px;border:1px solid #2b4262;border-radius:22px;background:linear-gradient(135deg,#182d4b,#142034);margin-bottom:16px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.2px;font-weight:700}.hero h2{font-size:23px;line-height:1.3;margin:9px 0}.hero p{color:#b5c5da;margin:0;font-size:13px;line-height:1.65}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:88px}.tile b{display:block;margin-top:8px;font-size:13px}.tile span{font-size:21px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.card h3{margin:0 0 12px;font-size:16px}.tabs{display:flex;gap:7px;overflow:auto;margin:8px 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:9px 13px;white-space:nowrap;font-size:12px}.tab.active{background:#1d4270;border-color:#3987ff;color:white}
+    label{display:block;font-size:12px;color:#b9c8dc;margin:12px 0 6px}input,select,textarea{width:100%;background:#0c1626;border:1px solid #30435e;border-radius:12px;padding:12px;color:var(--text);font:inherit;font-size:14px;outline:none}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--blue)}button{border:0;border-radius:12px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#243650;border:1px solid #3a506d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.6}.output{white-space:pre-wrap;line-height:1.7;background:#0a1422;border:1px solid #2a3d57;border-radius:13px;padding:14px;min-height:90px;font-size:13px;overflow-wrap:anywhere}.notice{padding:10px 12px;border-radius:12px;background:#142d32;color:#a9eee0;font-size:12px;line-height:1.6}.error{background:#3b2028;color:#ffc1c8}.footer{text-align:center;color:#7588a3;font-size:11px;margin-top:24px}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.hero h2{font-size:28px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">AI</div><div class="brand"><h1>AI Page Manager</h1><p>YOUR PERSONAL SOCIAL MEDIA AGENT</p></div><div class="status">● Starter</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">SMART CONTENT WORKSPACE</div>
+    <h2>তোমার পেজ, তোমার AI টিম।</h2>
+    <p>আইডিয়া থেকে ক্যাপশন, হ্যাশট্যাগ থেকে Reels স্ক্রিপ্ট—এক জায়গায় কনটেন্ট তৈরি ও গুছিয়ে রাখো।</p>
+  </section>
+  <div class="grid">
+    <div class="tile"><span>✍️</span><b>AI Content Creator</b></div>
+    <div class="tile"><span>🎬</span><b>Reels Script</b></div>
+    <div class="tile"><span>🏷️</span><b>Hashtag Helper</b></div>
+    <div class="tile"><span>🗓️</span><b>Post Planner</b></div>
+    <div class="tile"><span>📊</span><b>Growth Ideas</b></div>
+    <div class="tile"><span>💬</span><b>Reply Assistant</b></div>
+  </div>
+
+  <section class="card">
+    <h3>✨ AI Content Studio</h3>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-mode="post">Facebook Post</button>
+      <button class="tab" data-mode="reel">Reels Script</button>
+      <button class="tab" data-mode="ideas">Post Ideas</button>
+      <button class="tab" data-mode="reply">Comment Reply</button>
+    </div>
+    <label for="topic">কী বিষয়ে কনটেন্ট বানাতে চাও?</label>
+    <textarea id="topic" placeholder="যেমন: বাংলাদেশের গ্রামের জীবন নিয়ে মজার একটি পোস্ট"></textarea>
+    <label for="audience">টার্গেট অডিয়েন্স</label>
+    <input id="audience" placeholder="যেমন: বাংলাদেশের ১৮-৩৫ বছর বয়সী মানুষ">
+    <label for="tone">কনটেন্টের ধরন</label>
+    <select id="tone"><option>আকর্ষণীয় ও স্বাভাবিক</option><option>মজার / বিনোদনমূলক</option><option>তথ্যভিত্তিক</option><option>অনুপ্রেরণামূলক</option><option>ব্যবসায়িক / প্রমোশনাল</option><option>বন্ধুসুলভ</option></select>
+    <div class="actions"><button id="generate">AI দিয়ে তৈরি করো</button><button class="secondary" id="clear">পরিষ্কার</button></div>
+    <p class="hint">AI-এর তৈরি লেখা প্রকাশের আগে তথ্য, বানান, কপিরাইট ও Facebook নীতিমালা যাচাই করবে।</p>
+    <label>তোমার AI ফলাফল</label>
+    <div class="output" id="output">এখানে তোমার তৈরি কনটেন্ট দেখা যাবে…</div>
+    <div class="actions"><button class="secondary" id="copy">কপি করো</button><button class="secondary" id="save">ডিভাইসে সেভ করো</button></div>
+    <div id="message" class="hint" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h3>⚙️ সংযোগ সেটিংস</h3>
+    <div class="notice">নিরাপত্তা: Gemini API Key এই অ্যাপে বসাবে না। এটি শুধু Cloudflare Worker-এর Secret হিসেবে থাকবে।</div>
+    <label for="workerUrl">Cloudflare Worker URL</label>
+    <input id="workerUrl" placeholder="https://your-worker.workers.dev">
+    <label for="accessCode">তোমার App Access Code</label>
+    <input id="accessCode" type="password" placeholder="Cloudflare-এ সেট করা Access Code">
+    <div class="actions"><button id="saveSettings">সেটিংস সেভ</button><button class="secondary" id="test">সংযোগ পরীক্ষা</button></div>
+    <p class="hint">এই URL ও Access Code শুধু এই ডিভাইসের ব্রাউজারে রাখা হবে। পাবলিক বা শেয়ার করা ফোনে সেভ কোরো না।</p>
+    <div id="connection" class="hint"></div>
+  </section>
+  <div class="footer">AI Page Manager • Phase 1 Starter • Built for Android</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let mode = "post";
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active"); mode = btn.dataset.mode;
+}));
+$("workerUrl").value = localStorage.getItem("apm_worker_url") || "";
+$("accessCode").value = localStorage.getItem("apm_access_code") || "";
+$("saveSettings").onclick = () => {
+  localStorage.setItem("apm_worker_url", $("workerUrl").value.trim().replace(/\/+$/,""));
+  localStorage.setItem("apm_access_code", $("accessCode").value.trim());
+  $("connection").textContent = "সেটিংস এই ডিভাইসে সেভ হয়েছে।";
+};
+$("clear").onclick = () => { $("topic").value=""; $("output").textContent="এখানে তোমার তৈরি কনটেন্ট দেখা যাবে…"; $("message").textContent=""; };
+$("copy").onclick = async () => {
+  const value = $("output").textContent;
+  try { await navigator.clipboard.writeText(value); $("message").textContent="কপি হয়েছে।"; }
+  catch { $("message").textContent="কপি করা যায়নি—লেখাটি চেপে ধরে Copy করো।"; }
+};
+$("save").onclick = () => {
+  const blob = new Blob([$("output").textContent], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ai-page-manager-content.txt"; a.click(); URL.revokeObjectURL(a.href);
+};
+async function callWorker(path, body) {
+  const url = $("workerUrl").value.trim().replace(/\/+$/,"");
+  const code = $("accessCode").value.trim();
+  if (!url || !code) throw new Error("আগে Worker URL ও Access Code সেট করো।");
+  const res = await fetch(url + path, {method: body ? "POST" : "GET", headers: {"Content-Type":"application/json","X-App-Code":code}, body: body ? JSON.stringify(body) : undefined});
+  const data = await res.json().catch(()=>({error:"সার্ভার থেকে সঠিক JSON পাওয়া যায়নি"}));
+  if (!res.ok) throw new Error(data.error || "Request failed ("+res.status+")");
+  return data;
+}
+$("test").onclick = async () => {
+  $("connection").textContent="সংযোগ পরীক্ষা হচ্ছে…";
+  try { const d = await callWorker("/health"); $("connection").textContent = d.ok ? "✅ Backend সংযুক্ত।" : "Backend response পাওয়া গেছে।"; }
+  catch(e) { $("connection").textContent="❌ "+e.message; }
+};
+$("generate").onclick = async () => {
+  const topic = $("topic").value.trim();
+  if (!topic) { $("message").textContent="আগে কনটেন্টের বিষয় লিখো।"; return; }
+  $("generate").disabled=true; $("generate").textContent="AI কাজ করছে…"; $("message").textContent="অনুগ্রহ করে অপেক্ষা করো।";
+  try {
+    const data = await callWorker("/api/generate", {mode, topic, audience:$("audience").value.trim(), tone:$("tone").value});
+    $("output").textContent = data.text || "AI কোনো লেখা ফেরত দেয়নি।";
+    $("message").textContent="✅ কনটেন্ট তৈরি হয়েছে। প্রকাশের আগে যাচাই করো।";
+  } catch(e) { $("message").textContent="❌ "+e.message; }
+  finally { $("generate").disabled=false; $("generate").textContent="AI দিয়ে তৈরি করো"; }
+};
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
